@@ -1,0 +1,274 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #10131b;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+#game-container {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+#game-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #10131b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+#loading h1 {
+  font-size: clamp(30px, 7vw, 65px);
+  letter-spacing: 5px;
+  color: #08c8ff;
+}
+
+#loading p {
+  color: #aaa;
+}
+
+#main-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.85)),
+    radial-gradient(circle at 50% 30%, #315c75, #10131b 75%);
+}
+
+.menu-content {
+  width: min(90%, 500px);
+}
+
+.menu-content h1 {
+  font-size: clamp(30px, 7vw, 55px);
+  font-weight: 900;
+  text-shadow: 3px 4px 8px black;
+}
+
+.menu-content h2 {
+  font-size: clamp(38px, 9vw, 75px);
+  font-weight: 900;
+  color: #05d8ff;
+  text-shadow: 2px 3px 8px black;
+}
+
+.subtitle {
+  margin: 15px 0 35px;
+  font-size: 23px;
+  letter-spacing: 8px;
+  color: #ff32a6;
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 12px auto;
+  border: 1px solid #08c8ff;
+  background: rgba(5, 15, 30, .9);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  background: #087fa7;
+  transform: scale(1.02);
+}
+
+.version {
+  margin-top: 30px;
+  color: #888;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+#settings-menu,
+#pause-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  background: rgba(5, 9, 17, .96);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+}
+
+#settings-menu button,
+#pause-menu button {
+  max-width: 350px;
+}
+
+#game-ui {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+#game-ui button {
+  pointer-events: auto;
+}
+
+.top-left {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  font-size: 19px;
+  text-shadow: 1px 2px 5px black;
+}
+
+.money {
+  color: #42f58d;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.wanted {
+  margin-top: 10px;
+  color: #ff5959;
+}
+
+.mission-info {
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(85%, 350px);
+  padding: 15px;
+  background: rgba(0, 0, 0, .65);
+  border-left: 3px solid #05caff;
+}
+
+.mission-info h3 {
+  color: #05caff;
+  margin-bottom: 8px;
+}
+
+.mission-info p {
+  font-size: 13px;
+  color: #ddd;
+}
+
+.bottom-left {
+  position: absolute;
+  bottom: 30px;
+  left: 25px;
+  font-size: 12px;
+}
+
+.health-bar {
+  width: 180px;
+  height: 12px;
+  background: #333;
+  margin-bottom: 8px;
+  border: 1px solid white;
+}
+
+#health-fill {
+  width: 100%;
+  height: 100%;
+  background: #37e66b;
+}
+
+.bottom-right {
+  position: absolute;
+  bottom: 30px;
+  right: 25px;
+  text-align: right;
+  text-shadow: 1px 2px 5px black;
+}
+
+#speed {
+  font-size: 28px;
+  font-weight: bold;
+  color: #08c8ff;
+}
+
+#vehicle-name {
+  font-size: 13px;
+  color: white;
+}
+
+#pause-button {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  width: 50px;
+  height: 45px;
+  padding: 0;
+  font-size: 23px;
+}
+
+#message {
+  position: absolute;
+  bottom: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  background: rgba(0,0,0,.8);
+  color: white;
+  text-align: center;
+  border-radius: 5px;
+}
+
+@media (max-width: 600px) {
+  .mission-info {
+    top: 110px;
+  }
+
+  .top-left {
+    top: 15px;
+    left: 12px;
+  }
+
+  #pause-button {
+    top: 15px;
+    right: 12px;
+  }
+
+  .bottom-left {
+    left: 12px;
+    bottom: 20px;
+  }
+
+  .bottom-right {
+    right: 12px;
+    bottom: 20px;
+  }
+}
