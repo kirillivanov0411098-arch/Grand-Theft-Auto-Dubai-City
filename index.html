@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131b">
+  <title>Grand Theft Auto Dubai City</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="loading">
+    <h1>НОВАЯ ИМПЕРИЯ</h1>
+    <p>Загрузка Dubai City...</p>
+  </div>
+
+  <div id="game-container"></div>
+
+  <div id="main-menu">
+    <div class="menu-content">
+      <h1>GRAND THEFT AUTO</h1>
+      <h2>DUBAI CITY</h2>
+      <p class="subtitle">НОВАЯ ИМПЕРИЯ</p>
+
+      <button id="start-game">НОВАЯ ИГРА</button>
+      <button id="continue-game">ПРОДОЛЖИТЬ</button>
+      <button id="settings-button">НАСТРОЙКИ</button>
+
+      <p class="version">EARLY DEVELOPMENT BUILD</p>
+    </div>
+  </div>
+
+  <div id="settings-menu" class="hidden">
+    <h2>НАСТРОЙКИ</h2>
+    <p>Управление: WASD — движение</p>
+    <p>Shift — бег, E — автомобиль</p>
+    <p>Мышь — камера</p>
+    <button id="close-settings">НАЗАД</button>
+  </div>
+
+  <div id="game-ui" class="hidden">
+    <div class="top-left">
+      <div class="money">$ <span id="money">500</span></div>
+      <div class="wanted">РОЗЫСК: <span id="wanted">0</span></div>
+    </div>
+
+    <div class="mission-info">
+      <h3 id="mission-title">ПЕРВЫЙ УГОН</h3>
+      <p id="mission-description">Исследуй город.</p>
+    </div>
+
+    <div class="bottom-left">
+      <div class="health-bar">
+        <div id="health-fill"></div>
+      </div>
+      <span>ЗДОРОВЬЕ</span>
+    </div>
+
+    <div class="bottom-right">
+      <div id="speed">0 KM/H</div>
+      <div id="vehicle-name">ПЕШКОМ</div>
+    </div>
+
+    <button id="pause-button">Ⅱ</button>
+
+    <div id="pause-menu" class="hidden">
+      <h2>ПАУЗА</h2>
+      <button id="resume-game">ПРОДОЛЖИТЬ</button>
+      <button id="save-game">СОХРАНИТЬ</button>
+      <button id="exit-game">В ГЛАВНОЕ МЕНЮ</button>
+    </div>
+
+    <div id="message"></div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
