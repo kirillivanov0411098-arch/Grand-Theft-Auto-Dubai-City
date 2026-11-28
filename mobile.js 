@@ -1,0 +1,244 @@
+
+/*
+ * GTA Dubai City — Mobile Controls
+ * Android / iOS
+ */
+
+(() => {
+  "use strict";
+
+  const MobileControls = {
+    enabled: false,
+    joystick: { x: 0, y: 0 },
+    buttons: {},
+    camera: { x: 0, y: 0 },
+    pointers: new Map(),
+
+    init() {
+      if (!("ontouchstart" in window) &&
+          navigator.maxTouchPoints === 0) return;
+
+      this.enabled = true;
+      this.createInterface();
+      this.bindEvents();
+      this.optimizeScreen();
+
+      console.log("GTA Dubai City: Mobile controls enabled");
+    },
+
+    createInterface() {
+      const style = document.createElement("style");
+
+      style.textContent = `
+        #mobile-controls {
+          position: fixed;
+          inset: 0;
+          z-index: 9999;
+          pointer-events: none;
+          user-select: none;
+          touch-action: none;
+        }
+
+        .mobile-joystick {
+          position: absolute;
+          left: 25px;
+          bottom: 35px;
+          width: 130px;
+          height: 130px;
+          border-radius: 50%;
+          background: #ffffff22;
+          border: 2px solid #ffffff88;
+          pointer-events: auto;
+          touch-action: none;
+        }
+
+        .joystick-knob {
+          position: absolute;
+          width: 52px;
+          height: 52px;
+          left: 37px;
+          top: 37px;
+          border-radius: 50%;
+          background: #ffffffaa;
+        }
+
+        .mobile-actions {
+          position: absolute;
+          right: 20px;
+          bottom: 35px;
+          display: flex;
+          gap: 12px;
+          align-items: flex-end;
+          pointer-events: auto;
+        }
+
+        .mobile-button {
+          width: 65px;
+          height: 65px;
+          border-radius: 50%;
+          border: 2px solid white;
+          background: #111111aa;
+          color: white;
+          font-size: 13px;
+          font-weight: bold;
+          touch-action: none;
+        }
+
+        .mobile-button:active {
+          background: #d89b20;
+        }
+
+        #mobile-fullscreen {
+          position: absolute;
+          top: 15px;
+          right: 15px;
+          width: 45px;
+          height: 45px;
+          pointer-events: auto;
+        }
+
+        @media (orientation: portrait) {
+          .mobile-joystick {
+            width: 110px;
+            height: 110px;
+          }
+        }
+      `;
+
+      document.head.appendChild(style);
+
+      const controls = document.createElement("div");
+      controls.id = "mobile-controls";
+
+      controls.innerHTML = `
+        <div class="mobile-joystick" id="mobile-joystick">
+          <div class="joystick-knob" id="joystick-knob"></div>
+        </div>
+
+        <div class="mobile-actions">
+          <button class="mobile-button" data-action="brake">ТОРМОЗ</button>
+          <button class="mobile-button" data-action="accelerate">ГАЗ</button>
+          <button class="mobile-button" data-action="action">ДЕЙСТВИЕ</button>
+        </div>
+
+        <button class="mobile-button" id="mobile-fullscreen">⛶</button>
+      `;
+
+      document.body.appendChild(controls);
+    },
+
+    bindEvents() {
+      const joystick = document.getElementById("mobile-joystick");
+      const knob = document.getElementById("joystick-knob");
+
+      joystick.addEventListener("pointerdown", event => {
+        joystick.setPointerCapture(event.pointerId);
+        this.updateJoystick(event, joystick, knob);
+      });
+
+      joystick.addEventListener("pointermove", event => {
+        if (event.buttons) {
+          this.updateJoystick(event, joystick, knob);
+        }
+      });
+
+      const reset = () => {
+        this.joystick.x = 0;
+        this.joystick.y = 0;
+        knob.style.transform = "translate(0px, 0px)";
+      };
+
+      joystick.addEventListener("pointerup", reset);
+      joystick.addEventListener("pointercancel", reset);
+
+      document.querySelectorAll("[data-action]").forEach(button => {
+        const action = button.dataset.action;
+
+        button.addEventListener("pointerdown", event => {
+          event.preventDefault();
+          this.buttons[action] = true;
+        });
+
+        const release = () => {
+          this.buttons[action] = false;
+        };
+
+        button.addEventListener("pointerup", release);
+        button.addEventListener("pointercancel", release);
+        button.addEventListener("pointerleave", release);
+      });
+
+      document.getElementById("mobile-fullscreen")
+        .addEventListener("click", () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.();
+          } else {
+            document.exitFullscreen?.();
+          }
+        });
+    },
+
+    updateJoystick(event, joystick, knob) {
+      const rect = joystick.getBoundingClientRect();
+
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      let x = event.clientX - centerX;
+      let y = event.clientY - centerY;
+
+      const max = rect.width / 2 - 26;
+      const distance = Math.hypot(x, y);
+
+      if (distance > max) {
+        x = x / distance * max;
+        y = y / distance * max;
+      }
+
+      this.joystick.x = x / max;
+      this.joystick.y = y / max;
+
+      knob.style.transform = `translate(${x}px, ${y}px)`;
+    },
+
+    optimizeScreen() {
+      document.querySelector("meta[name=viewport]") ||
+        this.createViewport();
+
+      window.addEventListener("orientationchange", () => {
+        window.dispatchEvent(new Event("resize"));
+      });
+    },
+
+    createViewport() {
+      const viewport = document.createElement("meta");
+      viewport.name = "viewport";
+      viewport.content =
+        "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no";
+
+      document.head.appendChild(viewport);
+    },
+
+    getInput() {
+      return {
+        moveX: this.joystick.x,
+        moveY: this.joystick.y,
+        accelerate: !!this.buttons.accelerate,
+        brake: !!this.buttons.brake,
+        action: !!this.buttons.action
+      };
+    }
+  };
+
+  window.MobileControls = MobileControls;
+
+  function start() {
+    MobileControls.init();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+})();
